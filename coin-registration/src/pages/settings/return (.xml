@@ -1,0 +1,21 @@
+return (
+    <div className="app" style={{background:'#fff', color:'#111', minHeight:'100vh', padding:24}}>
+      <header style={{display:'flex', gap:12, alignItems:'center', marginBottom:16}}>
+        <h1 style={{margin:0, fontSize:18}}>Coin Registration</h1>
+        <nav style={{marginLeft:12}}>
+          <Link to="/" style={{marginRight:8}}>Home</Link>
+          <Link to="/register" style={{marginRight:8}}>Register</Link>
+          <Link to="/login" style={{marginRight:8}}>Login</Link>
+          <Link to="/profile">Profile</Link>
+        </nav>
+      </header>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );

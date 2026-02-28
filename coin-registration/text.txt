@@ -1,0 +1,1111 @@
+    fetch('/api/auth/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(loginData)
+    }).then((response) => {
+      // success
+      console.log('Response received', response);
+    }).catch((error)=>{
+      // error
+      console.error('Error during login:', error);
+    })
+
+
+
+    /*. register page and layot page
+
+    import React from 'react';
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import { ThemeProvider } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import { Modal } from '@mui/material';
+const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
+
+export default function Login() {
+  const [open, setOpen] = React.useState(false);
+  const [otp, setOtp] = React.useState('');
+
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  return (
+    <main>
+      <Container maxWidth="lg">
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          minHeight="80vh"
+        >
+          <Paper
+            elevation={24}
+            sx={{
+              borderRadius: 3,
+              width: 50000,
+              height: 1000,
+              border: '2px solid none',
+              backgroundColor: '#fafafa'
+            }}
+          >
+            <Grid container>
+              <Grid item xs={6}>
+                {/* <Box p={2}></Box> */}
+                <ThemeProvider
+                  theme={{
+                    palette: {
+                      primary: {
+                        main: '#a699a9ff',
+                        dark: '#a7a2b8ff',
+                      },
+                    },
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: '90%',
+                      height: '80%',
+                      borderRadius: 3,
+                      marginLeft: 8,
+                      marginTop: 15,
+                      marginBottom: 25,
+                      marginRight: 8,
+                      bgcolor: 'primary.main',
+                      '&:hover': {
+                        bgcolor: 'primary.dark',
+                      },
+                    }}
+                  />
+                </ThemeProvider>
+              </Grid>
+              <Grid item xs={6}>
+                <Box>
+                  <Typography variant="h5" component="h5" sx={{ marginTop: '80px', textAlign: 'center' }}>
+                    Register as a Company
+                  </Typography>
+                  <Box >
+                    <Typography variant="h6" component="h6" sx={{ marginTop: '19px', marginLeft: '90px', fontStyle: 'semibold', textAlign: 'left', height: 12, color: '#060606ff' }}>
+                      Full Name
+                    </Typography>
+                    {/* <TextField id="outlined-basic" label="Enter your full name " variant="outlined" sx={{ marginRight:20, marginTop: 2, marginLeft: 11,height: 40, width: 430  }}/> */}
+                    <TextField
+                      hiddenLabel
+                      id="filled-hidden-label-small"
+                      defaultValue=""
+                      variant="filled"
+                      size="small"
+                      alignItems="center"
+                      sx={{ marginTop: '14px', marginLeft: '90px', height: 40, width: 430 }}
+                    />
+                  </Box>
+
+                  <Typography variant="h6" component="h6" sx={{ marginTop: '10px', fontStyle: 'semibold', marginLeft: '90px', textAlign: 'left', height: 1, cursor: 'pointer', color: '#060606ff' }}>
+                    Mobile NO
+                  </Typography>
+                  <Typography variant="h6" component="h6" sx={{ marginTop: '1px', fontStyle: 'semibold', marginLeft: '90px', textAlign: 'left', height: 12, }}>
+                  </Typography>
+                  {/* <TextField id="outlined-basic" label="" variant="outlined" sx={{ marginTop: '1px', marginLeft: '90px', height: 40, width: 430 }} /> */}
+                  <TextField
+                    hiddenLabel
+                    id="filled-hidden-label-small"
+                    defaultValue="+91-"
+                    variant="filled"
+                    size="small"
+                    alignItems="center"
+                    sx={{ marginLeft: '90px', height: 40, width: 430 }}
+                  />
+                  <Typography variant="h6" component="h6" sx={{ marginTop: '10px', fontStyle: 'semibold', marginLeft: '90px', textAlign: 'left', height: 1, cursor: 'pointer', color: '#050505ff' }}>
+                    Organization Email
+                  </Typography>
+                  <TextField
+                    hiddenLabel
+                    id="filled-hidden-label-small"
+                    defaultValue=""
+                    variant="filled"
+                    size="small"
+                    alignItems="center"
+                    sx={{ marginLeft: '90px', height: 40, width: 430 }}
+                  />
+                  <Typography variant="h6" component="h6" sx={{ marginTop: '10px', fontStyle: 'semibold', marginLeft: '90px', textAlign: 'left', height: 1, cursor: 'pointer', color: '#010202ff' }}>
+                    Gender
+                  </Typography>
+                  <Button variant="outlined" sx={{ marginLeft: '120px', marginTop: '10px' }}>Male</Button>
+                  <Button variant="outlined" sx={{ marginLeft: '50px', marginTop: '10px' }}>Female</Button>
+                  <Button variant="outlined" sx={{ marginLeft: '50px', marginTop: '10px' }}>Other</Button>
+                  <Typography variant="h6" component="h6" sx={{ marginTop: '10px', fontStyle: 'semibold', marginLeft: '90px', textAlign: 'left', height: 1, cursor: 'pointer', color: '#010202ff' }}>
+                    Password
+                  </Typography>
+                  <TextField
+                    id="outlined-password-input"
+                    label=""
+                    type="password"
+                    autoComplete="current-password"
+                    alignItems="center"
+                    sx={{ marginTop: '1px', marginLeft: '90px', height: 40, width: 150 }}
+                  />
+                  <box>
+                    <Typography variant="h6" component="h6" sx={{ marginTop: '10px', fontStyle: 'semibold', marginLeft: '90px', textAlign: 'center', height: 10, cursor: 'pointer', color: '#010202ff' }}>
+                      Confirm Password
+                    </Typography>
+                    <TextField
+                      id="outlined-password-input"
+                      label=""
+                      type="password"
+                      autoComplete="current-password"
+                      alignItems="center"
+                      sx={{ marginTop: '20px', marginLeft: '90px', height: 40, width: 150 }}
+                    /></box>
+
+
+                  <Typography variant="h6" component="h6" sx={{ marginTop: '25px', fontStyle: 'semibold', marginLeft: '90px', textAlign: 'left', height: 1, cursor: 'pointer', color: '#010202ff' }}>
+                    <Checkbox {...label} defaultChecked />
+                    All your information is collected, stored and processed as per our data processing guidlines, by signing on hirenext, you agree to our privacy Policy and terms of use
+                  </Typography>
+                  <Box><Button onClick={onclick} variant="contained" disableElevation sx={{ marginTop: '32px', height: 40, marginLeft: '90px', width: 430, backgroundColor: '#1976d2', borderRadius: '36px', textAlign: 'center' }}>
+                    Register
+                  </Button></Box>
+
+                    <Modal open={open} onClose={handleClose}>
+                      <div> <pre style={{ fontSize: 18 }} >Great Almost done!
+                        Please verify your mobile no</pre>
+                        <br /><hr />
+
+      < Alert variant="outlined" severity="success" sx={{ width: 560, height: 80, fontSize: 18 }} >
+        A verification link has been sent to your email. Please check your inbox and verify.
+      </Alert>
+      <br />
+      <Alert variant="filled" severity="info" sx={{ width: 560, height: 80, fontSize: 18 }} >
+        Enter the One Time Password (OTP) which has been sent to (+91 92222*****442)
+      </Alert>
+      <br />
+      <TextField id="outlined-basic" label="Enter Your OTP Here" variant="outlined" sx={{ marginTop: '14px', height: 100, width: 590, textAlign: 'center', fontSize: 18 }} onChange={onChangeEmail} />
+
+      <p style={{ fontSize: 18 }}>Didn't receive OTP ? <a href="#">Resend OTP</a></p>
+      <p style={{ fontSize: 18 }}>Having Trouble? <a href="#">Report Issue!</a></p>
+      <hr />
+      <Button onClick={handleClose} variant="contained" disableElevation sx={{
+        marginTop: '32px',
+        height: 50,
+        textAlign: 'right',
+        backgroundColor: '#256',
+        width: 150,
+        borderRadius: '36px',
+        fontSize: 18
+      }}>
+        close
+      </Button>
+      <Button onClick={handleClose} variant="contained" disableElevation sx={{
+        position: 'fixed',
+        bottom: 24,
+        right: 24,
+        height: 50,
+        width: 180,
+        borderRadius: '36px',
+        backgroundColor: '#256',
+        fontSize: 18,
+      }}>
+        Verify Mobile
+      </Button>
+    </div>
+    </Modal>
+  
+
+                  <Typography variant="h6" component="h6" sx={{ marginTop: '14px', fontStyle: 'semibold', marginLeft: '20px', textAlign: 'center', height: 12, cursor: 'pointer', color: '#1976d2' }}>
+                    Already have an account ?  Login
+                  </Typography>
+                </Box>
+              </Grid>
+            </Grid>
+          </Paper>
+        </Box>
+      </Container>
+    </main>
+  );
+}
+*/
+
+
+
+// import React from 'react';
+// import Container from '@mui/material/Container';
+// import Box from '@mui/material/Box';
+// import AppBar from '@mui/material/AppBar';
+// import Toolbar from '@mui/material/Toolbar';
+// import Avatar from '@mui/material/Avatar';
+// import LinearProgress from '@mui/material/LinearProgress';
+// import Grid from '@mui/material/Grid';
+// import Paper from '@mui/material/Paper';
+// import Typography from '@mui/material/Typography';
+// import Button from '@mui/material/Button';
+// import TextField from '@mui/material/TextField';
+
+
+// import CompanyInfo from './accountSteps/CompanyInfo';
+// import FoundingInfo from './accountSteps/FoundingInfo';
+// import SocialMediaProfile from './accountSteps/SocialMediaProfile';
+// import ContactInfo from './accountSteps/ContactInfo';
+
+// const [activeStep, setActiveStep] = React.useState(0);
+// const steps = ['Company Info', 'Founding Info', 'Social Media Profile', 'Contact'];
+
+// // const step = [
+// //   { label: 'Company Info', icon: <BusinessOutlinedIcon /> },
+// //   { label: 'Founding Info', icon: <PersonOutlineOutlinedIcon /> },
+// //   { label: 'Social Media Profile', icon: <PublicOutlinedIcon /> },
+// //   { label: 'Contact', icon: <ContactMailOutlinedIcon /> },
+// // ];
+
+// // This version avoids client-side JS handlers for form actions.
+// // It renders a plain HTML form using native inputs and submit buttons.
+// export default function Accountsetup() {
+//   return (
+//     <main>
+//       <AppBar
+//        position="static" color="transparent" elevation={0} sx={{ borderBottom: '1px solid #eee' }}>
+//   <Container maxWidth="xl">
+//     <Toolbar disableGutters sx={{ py: 2 }}>
+//       <Avatar sx={{ mr: 1, bgcolor: 'primary.main', width: 32, height: 30 }}>J</Avatar>
+//       <Typography variant="h6" sx={{ fontWeight: 600 }}>Jobpilot</Typography>
+
+//       <Box sx={{ flexGrow: 1 }} />
+
+//       <Box sx={{ width: 200 }}>
+//         <Typography variant="caption" color="text.secondary">
+//           Setup Progress
+//         </Typography>
+//         <LinearProgress variant="determinate" value={25} sx={{ height: 8, borderRadius: 3 }} />
+//       </Box>
+//     </Toolbar>
+//   </Container>
+// </AppBar>
+
+
+
+//       <Container maxWidth="lg" sx={{ py: 5 }}>
+//         <Paper elevation={0} sx={{ p: 3 }}>
+//           <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+//             <Typography variant="h6">Logo & Banner Image</Typography>
+//             <Typography variant="body2" color="text.secondary">Progress: --</Typography>
+//           </Box>
+
+//           {/* Plain HTML form - server should handle POST at /accountsetup */}
+//           <form action="/accountsetup" method="post" encType="multipart/form-data">
+//             <Grid container spacing={2}>
+//               <Grid item xs={12} md={3}>
+//                 <Paper sx={{ p: 2, border: '1px dashed #ddd', minHeight: 260 }}>
+//                   <Typography variant="subtitle1" sx={{ mb: 1 }}>Upload Logo</Typography>
+//                   <Box display="flex" gap={2} alignItems="center">
+//                     <Box sx={{ width: 120, height: 120, bgcolor: '#fafafa', borderRadius: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+//                       <Typography variant="caption" color="text.secondary">Preview unavailable without JS</Typography>
+//                     </Box>
+//                     <Box>
+//                       <Button variant="outlined" component="label">Browse<input name="logo" hidden accept="image/*" type="file" /></Button>
+//                       <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>Max 5 MB. PNG/JPG</Typography>
+//                     </Box>
+//                   </Box>
+//                 </Paper>
+
+//                 <Box mt={2}>
+//                   <Paper sx={{ p: 4, border: '1px dashed #ddd', minHeight: 180 }}>
+//                     <Typography variant="subtitle1" sx={{ mb: 1 }}>Upload Banner Image</Typography>
+//                     <Box sx={{ width: '100%', height: 120, bgcolor: '#fafafa', borderRadius: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+//                       <Typography variant="caption" color="text.secondary">Preview unavailable without JS</Typography>
+//                     </Box>
+//                     <Box mt={3}>
+//                       <Button variant="outlined" component="label">Browse<input name="banner" hidden accept="image/*" type="file" /></Button>
+//                       <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>Recommended: 1520×400</Typography>
+//                     </Box>
+//                   </Paper>
+//                 </Box>
+//               </Grid>
+//                 <hr />
+//               <Grid item xs={12} md={7}>
+//                 <Paper sx={{ p: 2 }}>
+//                   <Typography variant="subtitle1" sx={{ mb: 1 }}>Company name</Typography>
+//                   <TextField name="companyName" fullWidth size="small" />
+
+//                   <Typography variant="subtitle1" sx={{ mt: 2, mb: 1 }}>About Us</Typography>
+//                   <TextField name="about" fullWidth multiline minRows={6} placeholder="Write down about your company here..." />
+
+//                   <Box display="flex" justifyContent="flex-start" mt={3} gap={2}>
+//                     <Button type="submit" name="action" value="save_next" variant="contained" color="primary">Save & Next</Button>
+//                     <Button type="submit" name="action" value="previous" variant="outlined">Previous</Button>
+//                   </Box>
+//                 </Paper>
+//               </Grid>
+//             </Grid>
+//           </form>
+//         </Paper>
+//       </Container>
+//     </main>
+//   );
+// }
+
+
+//Register.jsx code 
+import React, { useState } from 'react';
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import { ThemeProvider } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
+//import React, { useState } from 'react';
+//import Container from '@mui/material/Container';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogActions from '@mui/material/DialogActions';
+import Alert from '@mui/material/Alert';
+import Stack from '@mui/material/Stack';
+import axios from 'axios';
+import { useNavigate } from "react-router-dom";
+// Icon imports removed to avoid adding @mui/icons-material dependency
+
+export default function Register() {
+  const [gender, setGender] = useState('male');
+  const [agree, setAgree] = useState(true);
+  const [openOtp, setOpenOtp] = useState(false);
+  const [otp, setOtp] = useState('');
+  const navigate = useNavigate();
+
+  const handleGender = (e, val) => {
+    if (val !== null) setGender(val);
+  };
+
+  //   {
+  //   "email": "hgtsec@gmail.com",
+  //   "password": "sec23",
+  //   "full_name": "first",
+  //   "username": "ghfirst name"
+  // }
+
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    console.log('REGISTER: submit', e);
+
+    const fullname = e.target[0].value;
+    const phoneNumber = e.target[2].value;
+    const email = e.target[4].value;
+    const password = e.target[9].value;
+    console.log('REGISTER: fullname', e.target[0].value);
+    console.log('REGISTER: phone number', e.target[2].value);
+    console.log('REGISTER: email', e.target[4].value);
+    console.log('REGISTER: password', e.target[9].value);
+
+    const registerData = {
+      "email": email,
+      "password": password,
+      "full_name": fullname,
+      "username": email
+    }
+
+
+    const { data } = await axios.post('http://localhost:3000/api/auth/register', registerData);
+    console.log('Login response data:', data);
+
+
+    // Open OTP modal to simulate verification step
+    setOpenOtp(true);
+  };
+  //
+  const onRegister = async () => {
+    const res = await axios.post('/api/auth/register', formData);
+    if (res.data.otp_required) setShowOtp(true);
+  };
+
+  const onVerifyOtp = async () => {
+    const res = await axios.post('/api/auth/verify-otp', {
+      email: formData.email,
+      otp
+    });
+
+    if (res.data.success) navigate('/login');
+  };
+
+  //
+
+
+
+
+
+  const handleCloseOtp = () => setOpenOtp(false);
+
+  const handleVerify = async () => {
+  try {
+    const res = await axios.post('http://localhost:3000/api/auth/verify-otp', {
+      email: eMailUsedDuringRegister, // store email in state
+      otp
+    });
+
+    if (res.data.success) {
+      setOpenOtp(false);
+      navigate('/login'); // 🔥 redirect here
+    }
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+
+  return (
+    <main>
+      <Container maxWidth="lg">
+        <Box display="flex" alignItems="center" justifyContent="center" minHeight="80vh">
+          <Paper
+            elevation={8}
+            sx={{
+              borderRadius: 3,
+              width: '100%',
+              maxWidth: 1100,
+              height: 680,
+              p: 3,
+              border: 'none',
+              boxShadow: '36px 36px 60px rgba(0,0,0,0.12)',
+              backgroundColor: '#fafafa'
+            }}
+          >
+            <Grid container>
+              <Grid item xs={6}>
+                <Box sx={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Box sx={{ width: '85%', height: '86%', borderRadius: 3, background: 'linear-gradient(180deg, #f6e7ff 0%, #6f47d9 100%)' }} />
+                </Box>
+              </Grid>
+
+              <Grid item xs={6}>
+                <Box sx={{ px: 4, py: 2 }} component="form" onSubmit={handleRegister}>
+                  <Typography variant="h5" align="center" gutterBottom sx={{ mt: 4 }}>Register as a Company</Typography>
+
+                  <Typography variant="body2" sx={{ mt: 2 }}>Full Name</Typography>
+                  <TextField fullWidth size="small" placeholder="Enter Your Full Name" sx={{ mt: 1 }} />
+
+                  <Typography variant="body2" sx={{ mt: 2 }}>Mobile No</Typography>
+                  <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', mt: 1 }}>
+                    <Box sx={{ width: 36, height: 24, bgcolor: '#fff', borderRadius: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #eee' }}>🇮🇳</Box>
+                    <TextField fullWidth size="small" placeholder="+91-" />
+                  </Box>
+
+                  <Typography variant="body2" sx={{ mt: 2 }}>Organization Email</Typography>
+                  <TextField fullWidth size="small" placeholder="Official Email" sx={{ mt: 1 }} />
+
+                  <Typography variant="body2" sx={{ mt: 2 }}>Gender</Typography>
+                  <ToggleButtonGroup value={gender} exclusive onChange={handleGender} size="small" sx={{ mt: 1 }}>
+                    <ToggleButton value="male" sx={{ borderRadius: '999px', mx: 0.5 }}>Male</ToggleButton>
+                    <ToggleButton value="female" sx={{ borderRadius: '999px', mx: 0.5 }}>Female</ToggleButton>
+                    <ToggleButton value="other" sx={{ borderRadius: '999px', mx: 0.5 }}>Other</ToggleButton>
+                  </ToggleButtonGroup>
+
+                  <Box sx={{ display: 'flex', gap: 2, mt: 2 }}>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="body2">Password</Typography>
+                      <TextField fullWidth size="small" type="password" sx={{ mt: 1 }} />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="body2">Confirm Password</Typography>
+                      <TextField fullWidth size="small" type="password" sx={{ mt: 1 }} />
+                    </Box>
+                  </Box>
+
+                  <FormControlLabel control={<Checkbox checked={agree} onChange={e => setAgree(e.target.checked)} />} label={<Typography variant="caption">All your information is collected, stored and processed as per our data processing guidelines. By signing up you agree to our Privacy Policy and Terms of Use</Typography>} sx={{ mt: 2 }} />
+
+                  <Box sx={{ mt: 3 }}>
+                    <Button type="submit" variant="contained" fullWidth disableElevation sx={{ height: 44, borderRadius: '36px', background: 'linear-gradient(90deg,#6a73ff,#8fb0ff)' }}>Register</Button>
+                  </Box>
+
+                  <Typography
+                    variant="body2"
+                    align="center"
+                    sx={{ mt: 2, color: '#1976d2', cursor: 'pointer' }}
+                    onClick={() => navigate('/login')}
+                  >
+                    Already have an account ? <b>Login</b>
+                  </Typography>
+                </Box>
+              </Grid>
+            </Grid>
+          </Paper>
+        </Box>
+      </Container>
+
+      <Dialog open={openOtp} onClose={handleCloseOtp} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ borderBottom: '1px solid #e0e0e0', borderTopLeftRadius: 12, borderTopRightRadius: 12 }}>Great Almost done!<br />Please verify your mobile no</DialogTitle>
+        <DialogContent>
+          <Stack spacing={2} sx={{ my: 1 }}>
+            <Alert severity="success">A verification link has been sent to your email. Please check your inbox and verify.</Alert>
+            <Alert severity="info">Enter the One Time Password (OTP) which has been sent to (+91 92222*****442)</Alert>
+
+            <TextField fullWidth placeholder="Enter Your OTP Here" value={otp} onChange={e => setOtp(e.target.value)} sx={{ background: '#fff', borderRadius: 1 }} />
+
+            <Typography variant="body2">Didn't receive OTP ? <Button variant="text" size="small">Resend OTP</Button></Typography>
+            <Typography variant="caption" color="text.secondary">Having Trouble? <Button variant="text" size="small">Report Issue!</Button></Typography>
+          </Stack>
+        </DialogContent>
+        <DialogActions sx={{ p: 3, borderTop: '1px solid #e0e0e0' }}>
+          <Button variant="outlined" onClick={handleCloseOtp} sx={{ borderRadius: 28, px: 3, }}>Close</Button>
+          <Button variant="contained" onClick={handleVerify} sx={{ borderRadius: 28, px: 3, background: 'linear-gradient(90deg,#6a73ff,#8fb0ff)' }}>Verify Mobile</Button>
+        </DialogActions>
+      </Dialog>
+    </main>
+  );
+}
+
+//Dashboard.jsx
+import React, { useEffect, useState } from 'react';
+import {
+  Box,
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  Container,
+  Paper,
+  List,
+  ListItemButton,
+  ListItemText,
+  Divider,
+  TextField,
+} from '@mui/material';
+import axios from 'axios';
+
+const sidebarMenu = [
+  'Settings', // ONLY SETTINGS IS ACTIVE
+];
+
+const tabs = [
+  'Company Info',
+  'Founding Info',
+  'Social Media Profile',
+  'Account Setting',
+];
+
+export default function Dashboard() {
+  const [activeTab, setActiveTab] = useState('Company Info');
+  const [profile, setProfile] = useState(null);
+
+  // TEMP: replace with logged-in user id from auth later
+  const userId = JSON.parse(localStorage.getItem('user'))?.id;
+
+  useEffect(() => {
+    if (!userId) return;
+
+    // Fetch data saved during Account Setup
+    axios
+      .get(`http://localhost:3000/api/settings/${userId}`)
+      .then((res) => setProfile(res.data.data))
+      .catch(() => console.log('No profile data yet'));
+  }, [userId]);
+
+  return (
+    <Box minHeight="100vh" bgcolor="#f9fafb">
+      {/* TOP BAR */}
+      <AppBar
+        position="static"
+        elevation={0}
+        color="transparent"
+        sx={{ borderBottom: '1px solid #e5e7eb' }}
+      >
+        <Toolbar sx={{ px: 4 }}>
+          <Typography fontWeight={700}>Jobpilot</Typography>
+          <Box flexGrow={1} />
+          <Button variant="outlined" size="small">
+            Post a Job
+          </Button>
+        </Toolbar>
+      </AppBar>
+
+      <Box display="flex">
+        {/* SIDEBAR */}
+        <Box
+          width={260}
+          borderRight="1px solid #e5e7eb"
+          bgcolor="#fff"
+          p={2}
+        >
+          <Typography variant="caption" color="text.secondary" mb={1}>
+            EMPLOYERS DASHBOARD
+          </Typography>
+
+          <List>
+            {sidebarMenu.map((item) => (
+              <ListItemButton key={item} selected>
+                <ListItemText primary={item} />
+              </ListItemButton>
+            ))}
+          </List>
+        </Box>
+
+        {/* MAIN CONTENT */}
+        <Container maxWidth="lg" sx={{ py: 4 }}>
+          <Typography variant="h5" fontWeight={600} mb={2}>
+            Settings
+          </Typography>
+
+          {/* TABS */}
+          <Box
+            display="flex"
+            gap={3}
+            borderBottom="1px solid #e5e7eb"
+            mb={3}
+          >
+            {tabs.map((tab) => (
+              <Typography
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                sx={{
+                  pb: 1,
+                  borderBottom:
+                    activeTab === tab
+                      ? '2px solid #2563eb'
+                      : '2px solid transparent',
+                  color:
+                    activeTab === tab ? '#2563eb' : 'text.secondary',
+                  fontWeight: activeTab === tab ? 600 : 400,
+                  cursor: 'pointer',
+                }}
+              >
+                {tab}
+              </Typography>
+            ))}
+          </Box>
+
+          {/* CONTENT */}
+          <Paper sx={{ p: 4 }}>
+            {activeTab === 'Company Info' && (
+              <>
+                <Typography fontWeight={600} mb={2}>
+                  Company Information
+                </Typography>
+
+                <TextField
+                  fullWidth
+                  label="Company Name"
+                  value={profile?.company_name || ''}
+                  sx={{ mb: 2 }}
+                  disabled
+                />
+
+                <TextField
+                  fullWidth
+                  label="About Us"
+                  multiline
+                  minRows={4}
+                  value={profile?.about || ''}
+                  sx={{ mb: 3 }}
+                  disabled
+                />
+              </>
+            )}
+
+            {activeTab === 'Founding Info' && (
+              <Typography color="text.secondary">
+                Founding info will be shown here.
+              </Typography>
+            )}
+
+            {activeTab === 'Social Media Profile' && (
+              <>
+                <TextField
+                  fullWidth
+                  label="Website"
+                  value={profile?.website || ''}
+                  sx={{ mb: 2 }}
+                  disabled
+                />
+                <TextField
+                  fullWidth
+                  label="LinkedIn"
+                  value={profile?.linkedin || ''}
+                  sx={{ mb: 2 }}
+                  disabled
+                />
+                <TextField
+                  fullWidth
+                  label="Twitter"
+                  value={profile?.twitter || ''}
+                  disabled
+                />
+              </>
+            )}
+
+            {activeTab === 'Account Setting' && (
+              <>
+                <TextField
+                  fullWidth
+                  label="Contact Email"
+                  value={profile?.contact_email || ''}
+                  sx={{ mb: 2 }}
+                  disabled
+                />
+                <TextField
+                  fullWidth
+                  label="Phone"
+                  value={profile?.phone || ''}
+                  disabled
+                />
+              </>
+            )}
+          </Paper>
+        </Container>
+      </Box>
+    </Box>
+  );
+}
+
+
+Account setup.jsx
+// import React, { useEffect, useState } from "react";
+// import {
+//     Box,
+//     AppBar,
+//     Toolbar,
+//     Typography,
+//     Button,
+//     Container,
+//     Paper,
+//     Tabs,
+//     Tab,
+//     TextField,
+//     Grid,
+//     List,
+//     ListItemButton,
+//     ListItemText,
+//     Divider
+// } from "@mui/material";
+// import axios from "axios";
+
+
+
+// export default function Dashboard() {
+//     const [tab, setTab] = useState(3); // Account Setting tab
+//     const [form, setForm] = useState({
+//         map_location_url: "",
+//         headquarter_phone_no: "",
+//         email: ""
+//     });
+
+//     /* ---------------- FETCH SAVED DATA ---------------- */
+//     useEffect(() => {
+//          axios.get("http://localhost:3000/api/company-profile").then((res) => {
+
+//             if (res.data?.data) {
+//                 setForm((prev) => ({
+//                     ...prev,
+//                     map_location_url: res.data.data.map_location_url || "",
+//                     headquarter_phone_no: res.data.data.headquarter_phone_no || "",
+//                     email: res.data.data.email || ""
+//                 }));
+//             }
+//         });
+//     }, []);
+
+//     /* ---------------- SAVE ---------------- */
+//     const handleSave = async () => {
+//         await axios.post("http://localhost:3000/api/account-setup", form);
+//         alert("Changes saved");
+//     };
+
+//     return (
+//         <Box minHeight="100vh" bgcolor="#f9fafb">
+//             {/* ---------------- TOP BAR ---------------- */}
+//             <AppBar position="static" color="transparent" elevation={0} sx={{ borderBottom: "1px solid #eee" }}>
+//                 <Toolbar>
+//                     <Typography fontWeight={700}>Jobpilot</Typography>
+//                     <Box flexGrow={1} />
+//                     <Button variant="outlined">Post a Jobs</Button>
+//                 </Toolbar>
+//             </AppBar>
+
+//             <Box display="flex">
+//                 {/* ---------------- SIDEBAR ---------------- */}
+//                 <Box width={260} bgcolor="#fff" borderRight="1px solid #eee" p={2}>
+//                     <Typography variant="caption" color="text.secondary">
+//                         EMPLOYERS DASHBOARD
+//                     </Typography>
+//                     <List>
+//                         {[
+//                             "Overview",
+//                             "Employers Profile",
+//                             "Post a Job",
+//                             "My Jobs",
+//                             "Saved Candidate",
+//                             "Plans & Billing",
+//                             "All Companies",
+//                             "Settings"
+//                         ].map((item) => (
+//                             <ListItemButton key={item} selected={item === "Settings"}>
+//                                 <ListItemText primary={item} />
+//                             </ListItemButton>
+//                         ))}
+//                     </List>
+//                 </Box>
+
+//                 {/* ---------------- CONTENT ---------------- */}
+//                 <Container maxWidth="lg" sx={{ py: 4 }}>
+//                     <Typography variant="h5" fontWeight={600} mb={2}>
+//                         Settings
+//                     </Typography>
+
+//                     {/* ---------------- TABS ---------------- */}
+//                     <Tabs value={tab} onChange={(_, v) => setTab(v)}>
+//                         <Tab label="Company Info" />
+//                         <Tab label="Founding Info" />
+//                         <Tab label="Social Media Profile" />
+//                         <Tab label="Account Setting" />
+//                     </Tabs>
+
+//                     {/* ---------------- Company Info ---------------- */}
+
+//                     {tab === 0 && (
+//                         <Paper sx={{ p: 4, mt: 3 }}>
+//                             <Typography fontWeight={600} mb={2}>
+//                                 Logo & Banner Image
+                                
+//                             </Typography>
+                                      
+
+//                             <Grid container spacing={3}>
+//                                 <Grid item xs={6}>
+//                                     <Typography variant="body2">Upload Logo</Typography>
+//                                     <Box
+//                                         height={160}
+//                                         border="1px dashed #ccc"
+//                                         display="flex"
+//                                         alignItems="center"
+//                                         justifyContent="center"
+//                                     >
+//                                         Logo Preview
+//                                     </Box>
+//                                 </Grid>
+
+//                                 <Grid item xs={6}>
+//                                     <Typography variant="body2">Banner Image</Typography>
+//                                     <Box
+//                                         height={160}
+//                                         border="1px dashed #ccc"
+//                                         display="flex"
+//                                         alignItems="center"
+//                                         justifyContent="center"
+//                                     >
+//                                         Banner Preview
+//                                     </Box>
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Company Name</Typography>
+//                                     <TextField fullWidth placeholder="Company name" />
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">About Us</Typography>
+//                                     <TextField
+//                                         fullWidth
+//                                         multiline
+//                                         rows={4}
+//                                         placeholder="Write about your company..."
+//                                     />
+//                                 </Grid>
+//                             </Grid>
+
+//                             <Button variant="contained" sx={{ mt: 3 }}>
+//                                 Save Changes
+//                             </Button>
+//                         </Paper>
+//                     )}
+
+//                     {/* ---------------- Founding info ---------------- */}
+
+
+//                     {tab === 1 && (
+//                         <Paper sx={{ p: 4, mt: 3 }}>
+//                             <Typography fontWeight={600} mb={2}>
+//                                 Founding Information
+//                             </Typography>
+
+//                             <Grid container spacing={3}>
+//                                 <Grid item xs={4}>
+//                                     <Typography variant="body2">Organization Type</Typography>
+//                                     <TextField fullWidth placeholder="Select" />
+//                                 </Grid>
+
+//                                 <Grid item xs={4}>
+//                                     <Typography variant="body2">Industry Type</Typography>
+//                                     <TextField fullWidth placeholder="Select" />
+//                                 </Grid>
+
+//                                 <Grid item xs={4}>
+//                                     <Typography variant="body2">Team Size</Typography>
+//                                     <TextField fullWidth placeholder="Select" />
+//                                 </Grid>
+
+//                                 <Grid item xs={6}>
+//                                     <Typography variant="body2">Year of Establishment</Typography>
+//                                     <TextField fullWidth placeholder="dd/mm/yyyy" />
+//                                 </Grid>
+
+//                                 <Grid item xs={6}>
+//                                     <Typography variant="body2">Company Website</Typography>
+//                                     <TextField fullWidth placeholder="Website URL" />
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Company Vision</Typography>
+//                                     <TextField
+//                                         fullWidth
+//                                         multiline
+//                                         rows={4}
+//                                         placeholder="Tell us your company vision..."
+//                                     />
+//                                 </Grid>
+//                             </Grid>
+
+//                             <Button variant="contained" sx={{ mt: 3 }}>
+//                                 Save Changes
+//                             </Button>
+//                         </Paper>
+//                     )}
+
+//                     {/* ---------------- social media ---------------- */}
+//                     {tab === 2 && (
+//                         <Paper sx={{ p: 4, mt: 3 }}>
+//                             <Typography fontWeight={600} mb={2}>
+//                                 Social Media Links
+//                             </Typography>
+
+//                             <Grid container spacing={3}>
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Facebook</Typography>
+//                                     <TextField fullWidth placeholder="Facebook profile link" />
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Twitter</Typography>
+//                                     <TextField fullWidth placeholder="Twitter profile link" />
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Instagram</Typography>
+//                                     <TextField fullWidth placeholder="Instagram profile link" />
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">YouTube</Typography>
+//                                     <TextField fullWidth placeholder="YouTube channel link" />
+//                                 </Grid>
+//                             </Grid>
+
+//                             <Button variant="contained" sx={{ mt: 3 }}>
+//                                 Save Changes
+//                             </Button>
+//                         </Paper>
+//                     )}
+
+
+
+//                     {/* ---------------- ACCOUNT SETTING ---------------- */}
+//                     {tab === 3 && (
+//                         <Paper sx={{ p: 4, mt: 3 }}>
+//                             <Typography fontWeight={600} mb={2}>
+//                                 Contact Information
+//                             </Typography>
+
+//                             <Grid container spacing={3}>
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Map Location</Typography>
+//                                     <TextField
+//                                         fullWidth
+//                                         placeholder="Map location"
+//                                         value={form.map_location_url}
+//                                         onChange={(e) =>
+//                                             setForm({ ...form, map_location_url: e.target.value })
+//                                         }
+//                                     />
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Phone</Typography>
+//                                     <TextField
+//                                         fullWidth
+//                                         placeholder="Phone number"
+//                                         value={form.headquarter_phone_no}
+//                                         onChange={(e) =>
+//                                             setForm({ ...form, headquarter_phone_no: e.target.value })
+//                                         }
+//                                     />
+//                                 </Grid>
+
+//                                 <Grid item xs={12}>
+//                                     <Typography variant="body2">Email</Typography>
+//                                     <TextField
+//                                         fullWidth
+//                                         placeholder="Email address"
+//                                         value={form.email}
+//                                         onChange={(e) =>
+//                                             setForm({ ...form, email: e.target.value })
+//                                         }
+//                                     />
+//                                 </Grid>
+//                             </Grid>
+
+//                             <Button variant="contained" sx={{ mt: 3 }} onClick={handleSave}>
+//                                 Save Changes
+//                             </Button>
+
+//                             <Divider sx={{ my: 4 }} />
+
+//                             <Typography fontWeight={600} mb={2}>
+//                                 Change Password
+//                             </Typography>
+
+//                             <Grid container spacing={2}>
+//                                 <Grid item xs={4}>
+//                                     <TextField fullWidth type="password" placeholder="Current Password" />
+//                                 </Grid>
+//                                 <Grid item xs={4}>
+//                                     <TextField fullWidth type="password" placeholder="New Password" />
+//                                 </Grid>
+//                                 <Grid item xs={4}>
+//                                     <TextField fullWidth type="password" placeholder="Confirm Password" />
+//                                 </Grid>
+//                             </Grid>
+
+//                             <Button variant="contained" sx={{ mt: 2 }}>
+//                                 Change Password
+//                             </Button>
+
+//                             <Divider sx={{ my: 4 }} />
+
+//                             <Typography fontWeight={600} color="error">
+//                                 Delete Your Company
+//                             </Typography>
+//                             <Typography variant="body2" color="text.secondary" mt={1}>
+//                                 Once you delete your account, you will no longer be able to get information
+//                                 about jobs, candidates, or services.
+//                             </Typography>
+
+//                             <Button color="error" sx={{ mt: 2 }}>
+//                                 Close Account
+//                             </Button>
+//                         </Paper>
+//                     )}
+//                 </Container>
+//             </Box>
+//         </Box>
+//     );
+// }
